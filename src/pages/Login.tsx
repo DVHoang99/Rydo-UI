@@ -10,11 +10,11 @@ export default function Login() {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
 
-  const onFinish = async (values: { email: string; password: string }) => {
+  const onFinish = async (values: { phoneNumber: string; password: string }) => {
     try {
       // hardcode for test
       if (
-        values.email === 'admin@rydo.com' &&
+        values.phoneNumber === '0373094064' &&
         values.password === '123456'
       ) {
         localStorage.setItem('accessToken', 'fake-token')
@@ -24,7 +24,7 @@ export default function Login() {
 
       setLoading(true)
 
-      const res = await loginApi(values.email, values.password)
+      const res = await loginApi(values.phoneNumber, values.password)
 
       localStorage.setItem('accessToken', res.data.accessToken)
       localStorage.setItem('refreshToken', res.data.refreshToken)
